@@ -1661,6 +1661,7 @@ void dmdreader_loopback_init(uint8_t *buffer1, uint8_t *buffer2, Color color) {
 void dmdreader_loopback_stop() {
   free(framebuf3);
   loopback = false;
+  crc_previous_frame = 0;  // send the current frame again but over SPI
 }
 
 uint8_t *dmdreader_loopback_render() {
